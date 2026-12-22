@@ -1,0 +1,37 @@
+// La paz perpetua. Referencias AA = Akademie-Ausgabe, volumen VIII.
+(()=>{
+ const w={id:'kant-paz',title:'La paz perpetua',author:'Immanuel Kant',date:'1795',era:'revolutions',trad:'Ilustración alemana',concepts:['república','paz','orden internacional','derecho cosmopolita','hospitalidad','publicidad'],problem:'¿Cómo se vuelve jurídicamente estable una paz que los Estados podrían romper en cualquier momento?',thesis:'La paz requiere instituciones en tres planos. Importa quién decide hacer la guerra dentro del Estado, cómo se asocian los Estados y qué trato puede exigir una persona ante un poder extranjero.',context:'Kant publica el ensayo en 1795, en la Europa de las guerras revolucionarias. Al imitar un tratado de paz convierte una negociación entre potencias en un examen de las condiciones jurídicas que harían innecesario volver a negociar después de la próxima guerra.',reader:'https://www.cervantesvirtual.com/obra/la-paz-perpetua--0/'};
+ WORKS.splice(WORKS.findIndex(w=>w.id==='constant'),0,w);
+ const defs={
+ 'derecho cosmopolita':'Reglas de relación entre personas y comunidades políticas extranjeras. El individuo aparece como titular de una pretensión jurídica por encima de su pertenencia estatal.',
+ 'hospitalidad':'En Kant, pretensión de no ser tratado como enemigo por la sola llegada a suelo ajeno. El alcance del derecho de visita es distinto al de la residencia.',
+ 'publicidad':'Posibilidad de declarar públicamente la regla de una acción ante quienes resultan afectados. Su incompatibilidad con esa declaración permite detectar injusticias.'};
+ CONCEPTS.push(...Object.entries(defs));
+ const c=WORLD_CONTEXTS.find(c=>c.id==='enlightenment-revolutions');
+ c.works.push(w.id);c.places.push({name:'Königsberg',lon:20.51,lat:54.71,note:'Ilustración alemana y discusión del orden jurídico entre Estados.',works:[w.id]});
+ CLASSIC_GENEALOGIES.find(g=>g.id==='republica').works.splice(8,0,w.id);
+ POSTDOC_GUIDES[w.id]={
+ overview:['Dos potencias dejan de disparar. Cada una se reserva en secreto un motivo para volver a hacerlo en condiciones favorables. El primer artículo preliminar cuestiona el nombre mismo de paz aplicado a ese arreglo. El secreto importa porque la conducta pública anuncia un fin que la máxima efectiva de uno de los firmantes desmiente.',
+ 'La forma del ensayo organiza dos tareas. Los artículos preliminares desmontan prácticas que preparan una guerra futura. Los definitivos preguntan qué órdenes jurídicos pueden sostener una paz duradera. La diferencia se ve si imaginamos a dos gobernantes sin intenciones agresivas cuyos sucesores conservan todos los medios para iniciar una guerra.',
+ 'La llegada de un extranjero fuerza el último desplazamiento. Incluso una liga de repúblicas podría repartirse el mundo y violentar a terceros. El derecho cosmopolita permite evaluar el encuentro desde la posición de quien atraviesa una frontera y desde la de la comunidad ante la que se presenta.'],
+ argument:[
+ 'Primera sección, artículo preliminar 1. Una reserva secreta de hostilidades futuras convierte la aparente conclusión del conflicto en una tregua. Leé los demás artículos buscando qué prácticas vuelven racional la desconfianza.',
+ 'Segunda sección, primer artículo definitivo (AA 8:348 y ss.). Cuando los ciudadanos deben consentir la guerra, tienen motivos para ponderar las cargas que recaerán sobre ellos. Distinguí esa expectativa prudencial de la justificación jurídica del republicanismo.',
+ 'Segundo artículo definitivo (AA 8:354 y ss.). Una liga de paz pretende acabar con la guerra como medio para decidir controversias. Compará su objeto con el de un tratado que concluye una sola guerra. ¿Qué sustituye a la coacción común entre Estados que conservan su independencia?',
+ 'Tercer artículo definitivo (AA 8:357 y ss.). Quien llega pacíficamente puede presentarse e intentar establecer relaciones. El rechazo tiene un límite si provoca su destrucción. A la inversa, el permiso de visita no habilita la ocupación colonial.',
+ 'Apéndice II (AA 8:381 y ss.). Imaginá que quien gobierna anuncia la máxima de su acción. Si el éxito requiere ocultarla a los afectados, su publicidad ofrece un examen negativo de justicia. Superar esa prueba por sí solo deja todavía mucho por justificar.'],
+ concepts:{...defs,'república':'Constitución civil fundada en libertad, dependencia de una legislación común e igualdad jurídica. El gobierno republicano distingue legislación y ejecución.','paz':'Condición jurídica que hay que instituir, porque la mera ausencia de combate deja abierta la amenaza.','orden internacional':'Relación entre Estados libres cuya seguridad exige superar el recurso unilateral a la fuerza.'},
+ debates:['Si los individuos deben salir del estado de naturaleza bajo una autoridad común, ¿por qué admitir para los Estados una liga sin un soberano mundial? Una lectura toma la federación como solución jurídica estable. Otra subraya la distancia entre el ideal racional y el sustituto políticamente alcanzable. Volvé al final del segundo artículo definitivo para identificar qué pierde cada interpretación.',
+ 'El mecanismo republicano supone que quienes deciden soportan las consecuencias. Una guerra cuyos costos se trasladan a tropas profesionales, deudores futuros o poblaciones extranjeras debilita esa conexión. Esto afecta la predicción de prudencia aun si se acepta la defensa normativa de la república.',
+ 'La hospitalidad limita la hostilidad y la conquista, pero ofrece una protección de alcance discutido ante el desplazamiento forzado. Separá cuidadosamente el argumento sobre el peligro de destrucción de las categorías posteriores del derecho de asilo.'],
+ reception:['La investigación sobre paz democrática transformó parte de la hipótesis republicana en una pregunta empírica sobre guerras entre regímenes. Para evaluar ese traslado hay que justificar la equivalencia entre república kantiana y democracia electoral contemporánea.',
+ 'El debate sobre instituciones supranacionales retoma la tensión entre una unión voluntaria y un orden dotado de fuerza vinculante.',
+ 'Las lecturas poscoloniales permiten volver a la crítica de la conquista comercial del tercer artículo y confrontarla con otros escritos kantianos sobre la diversidad humana.'],
+ comparisons:['Hobbes identifica el peligro de promesas sin una fuerza común. Leé Leviatán XVII y preguntá por qué su solución doméstica no se transfiere sin resto al segundo artículo definitivo.',
+ 'Rousseau discute quién puede querer la ley. Kant añade la distinción entre hacer una ley y ejecutarla. Una decisión colectiva puede ser despótica si el mismo cuerpo usa la norma para resolver un caso particular en provecho propio.',
+ 'Con Fanon cambia la perspectiva de la visita. ¿Qué instituciones permiten describir una ocupación como intercambio y a quién corresponde calificarla?'],
+ bibliography:['Doyle, M. W. (1983). Kant, Liberal Legacies, and Foreign Affairs. Philosophy & Public Affairs, 12(3), 205–235.','Kleingeld, P. (2012). Kant and Cosmopolitanism. Cambridge University Press.','Ripstein, A. (2009). Force and Freedom. Harvard University Press.'],
+ exam:['Diferenciá tratado, federación y Estado mundial mediante un ejemplo.','Describí un caso de república que tenga incentivos para combatir. ¿Qué parte del argumento refuta?','Explicá por qué una garantía para el visitante también puede limitar un proyecto colonial.']
+ };
+ window.KANT_STUDY='https://plato.stanford.edu/entries/kant-social-political/';
+})();
