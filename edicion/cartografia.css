@@ -1,0 +1,114 @@
+/* Atlas histórico. Retícula editorial y mapa proyectado, 1100 × 688. */
+.carta{width:min(1440px,92%);margin:auto;padding:32px 0 80px}
+.maptop,.selector,.mapstrip,.mapstrip>div,.toolsmap,.maptools,.simbolos,.politica,.piecarto,.sitioHead,.accesoMapa{display:flex;align-items:center}
+.maptop{justify-content:space-between;gap:24px;margin-bottom:21px}
+.maptop h1{font-size:clamp(33px,3.4vw,51px);margin-top:4px;letter-spacing:-.044em}
+.selector{gap:16px;max-width:59%}
+.selector label,.puntos b,.claves b,.numlam{font:700 11px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--sub);min-width:0}
+.selector label{width:310px}
+.selector select{display:block;width:100%;font:400 14px/1.3 var(--sans);padding:10px 29px 10px 12px;margin-top:5px;color:var(--ink)}
+.mapstrip{border-block:1px solid var(--line);margin-bottom:20px;gap:12px}
+.mapstrip>a{font-size:22px;line-height:42px;text-align:center;width:38px;color:var(--link);flex-shrink:0}
+.mapstrip>div{flex:1;position:relative;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.mapstrip>div a{display:block;white-space:nowrap;padding:13px 20px;font-size:14px;border-bottom:3px solid transparent;color:var(--sub)}
+.mapstrip>div a b{margin-right:6px}
+.mapstrip>div a[aria-current],.mapstrip>div a:hover{border-bottom-color:var(--red);background:var(--paper);color:var(--ink)}
+.mapstrip [aria-current] b,.toolsmap em,.numlam{color:var(--red)}
+.mapgrid,.mapnota,.indiceCart{display:grid;grid-template-columns:minmax(0,1fr) 26%;gap:clamp(24px,2.5vw,42px);align-items:start}
+.hoja{min-width:0}
+.toolsmap{gap:14px;margin-bottom:12px}
+.toolsmap h2{font-size:clamp(21px,1.9vw,29px);letter-spacing:-.036em}
+.toolsmap em{white-space:nowrap;font-style:normal}
+.numlam{white-space:nowrap;border-right:1px solid var(--line);padding-right:12px}
+.maptools{margin-left:auto;border:1px solid var(--line);border-radius:5px;background:var(--box);overflow:hidden;flex:none}
+.maptools button{font:400 21px var(--sans);width:36px;height:34px;display:grid;place-items:center;color:var(--ink)}
+.maptools button+button{border-left:1px solid var(--line)}
+.maptools [data-cmd=text]{font:17px var(--serif);width:40px}
+.maptools [data-cmd=reset]{font:bold 12px var(--sans);width:50px}
+.maptools button:hover,.maptools [aria-pressed=true]{background:var(--soft);color:var(--link)}
+.maptools button:disabled{opacity:.38;cursor:default}
+.franja{width:100%;aspect-ratio:1100/688;overflow:auto;background:#c7dcdd;position:relative;outline:1px solid #57534666;outline-offset:-1px;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+.franja::-webkit-scrollbar{display:none}
+.franja.ampliado{cursor:grab;touch-action:pan-x pan-y pinch-zoom}
+.franja.ampliado:active{cursor:grabbing}
+.terreno{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-select:none}
+.terreno text{paint-order:stroke fill;stroke:#fffbea;stroke-width:4;stroke-linejoin:round;letter-spacing:0}
+.terreno .poblacion text{font:17px var(--sans);text-anchor:middle}
+.terreno .conobra text{font:bold 20px var(--sans);stroke-width:5}
+.terreno .conobra{cursor:pointer}
+.terreno .anillo{opacity:0}
+.conobra:is(:hover,:focus,[aria-pressed=true]) .anillo{opacity:1}
+.conobra:is(:hover,:focus,[aria-pressed=true]) text{stroke:#ffefbc}
+.terreno .zona{font-family:var(--serif);text-anchor:middle;letter-spacing:2px;fill:#483831;stroke-width:3;stroke-opacity:.62}
+.terreno .agua{font-style:italic;fill:#18556f;stroke:#d0e5e7;stroke-opacity:.9;letter-spacing:.6px}
+.terreno .grados text{font:13px var(--sans);fill:#334944;stroke-width:3;stroke-opacity:.75}
+.terreno :is(.km,.brujula) text{font:700 15px var(--sans);fill:#253b35;stroke-width:3}
+.silencio .letra{display:none}
+.claves{border:1px solid var(--line);border-top:0;background:var(--box);padding:13px 16px;font:13px/1.4 var(--sans)}
+.simbolos,.politica{flex-wrap:wrap;gap:8px 18px}
+.politica{border-top:1px solid var(--line);margin-top:11px;padding-top:11px}
+.claves span{display:inline-flex;align-items:center;gap:7px}
+.claves i{flex:none;display:inline-block}
+.politica i{width:22px;height:14px;border:1px solid #38332055}
+.trama1,.trama2{background-image:repeating-linear-gradient(135deg,transparent 0 4px,#292c2959 4px 5px)}
+.trama2{transform:scaleX(-1)}
+.doble,.sencillo{border-radius:100%;width:8px;height:8px;background:var(--ink)}
+.doble{box-shadow:0 0 0 2px var(--box),0 0 0 3.5px var(--ink);margin:0 4px}
+.limite,.rio{width:20px;border-top:1.5px solid #795440}
+.rio{border-color:#4189a7}
+.piecarto{justify-content:space-between;gap:8px;color:var(--sub);font-size:12px;padding:8px 0}
+.piecarto a,.contextLink,.mapnota a,.accesoMapa{color:var(--link);font-weight:bold}
+.piecarto a{white-space:nowrap}
+.contextLink{display:none;font-size:14px;text-align:center;background:var(--soft);padding:9px}
+.guiaMapa{font-size:15px;line-height:1.52;padding-top:6px}
+.guiaMapa>h3{font-size:clamp(23px,2vw,31px);margin:12px 0}
+.puntos{border-top:1px solid var(--line);margin:19px 0 15px;padding-top:14px}
+.puntos>div{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.puntos button{border:1px solid var(--line);font-size:13px;padding:6px 10px;border-radius:4px;color:var(--link);background:var(--box)}
+.puntos sup{font:700 10px var(--sans);vertical-align:2px;margin-left:3px}
+.puntos button[aria-pressed=true],.puntos button:hover{background:var(--dark);color:#fffaf0;border-color:var(--dark)}
+.sitioHead{gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.sitioHead span,.fichaMapa span{font:12px/1.5 var(--sans);color:var(--sub)}
+.fichasMapa{max-height:290px;overflow:auto;margin-top:16px;scrollbar-width:thin}
+.fichaMapa{display:block;font:17px/1.35 var(--serif);border-top:1px solid var(--line);padding:11px 2px;color:var(--link)}
+.fichaMapa span{display:block;margin-bottom:3px}
+.fichaMapa svg,.accesoMapa svg{width:16px}
+.fichaMapa:hover,.elegida{background:var(--soft)}
+.mapnota{margin:22px 0;border-block:1px solid var(--line);padding:22px 0;grid-template-columns:1.4fr 1fr;font-size:15px}
+.mapnota p{margin:10px 0}
+.procedencia{background:var(--paper);padding:15px 20px;font-size:14px}
+.procedencia summary{font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+.procedencia summary span{font-size:22px}
+.procedencia[open] summary span{transform:rotate(45deg)}
+.procedencia div>a{display:block;margin:8px 0}
+.indiceCart{grid-template-columns:34% 1fr;padding:18px 0;border-top:1px solid var(--line)}
+.indiceCart h3{margin:3px 0}
+.indiceCart>div{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:14px}
+.indiceCart b{color:var(--red);margin-right:5px}
+.miniAtlas .accesoMapa{gap:10px;font:15px var(--sans);padding:9px 0;border-bottom:1px solid var(--line)}
+.accesoMapa svg{margin-left:auto}
+.carta.extendido{position:fixed;inset:0;background:var(--bg);z-index:120;width:100%;overflow:auto;padding:10px 2vw}
+.extendido>:not(.mapgrid),.extendido .guiaMapa{display:none}
+.extendido .mapgrid{display:block;width:min(100%,max(870px,139dvh));margin:auto}
+.extendido .contextLink{display:block}
+body:has(.extendido){overflow:hidden}
+@media(min-width:981px) and (max-width:1270px){nav{gap:17px}.bar{gap:22px}.numlam{display:none}.mapgrid{grid-template-columns:minmax(0,1fr) 28%}}
+@media(max-width:980px){
+ .carta{padding-top:22px}.mapgrid,.mapnota{display:block}.selector{gap:9px}.maptop{gap:15px}.guiaMapa{margin-top:20px}.contextLink{display:block}.procedencia{margin-top:16px}.fichasMapa{max-height:none}
+ .indiceCart>div{grid-template-columns:1fr}.toolsmap{flex-wrap:wrap}
+}
+@media(max-width:740px){
+ .maptop{display:block;margin-bottom:13px}.selector{max-width:100%;margin-top:14px}.selector label{width:50%}.selector select{font-size:13px;padding:9px 16px 9px 7px}.mapstrip{margin-bottom:13px;gap:0}.mapstrip>div a{font-size:12px;padding:10px}.mapstrip>a{width:29px}
+ .numlam{display:none}.toolsmap{gap:9px;margin-bottom:8px}.toolsmap h2{font-size:22px;width:100%}.maptools{margin:0 auto 0 0}.maptools button{width:44px;height:37px}.claves{font-size:12px;padding:11px}.simbolos,.politica{gap:8px 12px}.piecarto{font-size:10.5px}.indiceCart{display:block}.indiceCart>div{margin-top:14px}.indiceCart h3{font-size:21px}
+ .extendido .mapgrid{width:100%}.extendido .franja{max-height:65dvh}.extendido .toolsmap{position:sticky;top:0;background:var(--bg);z-index:2}.extendido .hoja{max-width:100%}
+}
+@media print{
+ .carta{padding:0;width:100%;print-color-adjust:exact}.mapstrip,.selector,.maptools,.mapnota~*,.piecarto a,.contextLink{display:none}.mapgrid{display:block}.hoja{break-inside:avoid}.terreno{width:100%!important}.guiaMapa{margin-top:20px}.fichasMapa{max-height:none}
+}
+.origen{color:var(--sub);font-size:13px}
+.franja:focus-visible{outline:3px solid #b9803f}
+@media(max-width:740px){
+ .extendido .franja.ampliado{height:min(58dvh,128vw);aspect-ratio:auto}
+ .extendido .franja.ampliado .terreno{min-height:100%}
+ .franja:not(.ampliado){overscroll-behavior:auto}
+}

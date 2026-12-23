@@ -33,24 +33,11 @@ for(const w of vals(W)){
  }
 }
 const contexts=WORLD_CONTEXTS, ctx=id=>contexts.find(c=>c.id===id);
-function locate(k,name,lon,lat,ids,note='Foco de la discusión política de estas obras.'){
- const c=ctx(k),works=ids.split(' ');c.works=uniq([...c.works,...works]);c.places.push({name,lon,lat,works,note});
-}
-locate('long-19th','Estados Unidos · cuestión racial',-84.39,33.75,'dubois');
-locate('enlightenment-revolutions','Kingston, Jamaica',-76.8,18,'bolivar-j');
-locate('long-19th','Angostura',-63.55,8.12,'bolivar-a');
-locate('long-19th','Río de la Plata',-56, -34,'facundo alberdi rodo');
-locate('long-19th','Cuba y el Caribe',-82,23,'marti');
-locate('worldwars','Perú',-77,-12,'mariategui haya');
-locate('coldwar-decolonization','Mendoza',-68.85,-32.89,'peron','Primer Congreso Nacional de Filosofía, 1949.');
-locate('global-contemporary','Estados Unidos · contrato racial',-98,39,'mills-racial');
-locate('coldwar-decolonization','Feminismo y contrato',-0.1,51.5,'pateman','Debate contractualista anglófono.');
-locate('coldwar-decolonization','Estados Unidos · diferencia',-80,40,'young');
+
+const planosDe=c=>LAMINAS.filter(m=>m.p===contexts.indexOf(c)||(c.id==='long-19th'&&m.id==='caribe'));
 for(const c of contexts){
- const excluded={'coldwar-decolonization':['mills-racial','odonnell'],'global-contemporary':['young']}[c.id]||[];
- for(const a of [c,...c.places])a.works=uniq(a.works).filter(id=>W[id]&&!excluded.includes(id));
- const missing=c.works.filter(id=>!c.places.some(p=>p.works.includes(id)));
- if(missing.length)c.places.find(p=>p.name.includes('Buenos Aires')).works.push(...missing);
+ c.places=planosDe(c).flatMap(m=>m.spots.filter(p=>p.w.length).map(p=>({name:p.n,lon:p.g[0],lat:p.g[1],note:p.note,works:p.w,plano:m.id})));
+ c.works=uniq(c.places.flatMap(p=>p.works));
 }
 for(const p of vals(P)){p.workIds=DEBATES[p.id].ids;p.intro=DEBATES[p.id].text;}
 for(const w of vals(W))w.problemIds=vals(P).filter(p=>p.workIds.includes(w.id)).map(p=>p.id);
@@ -65,7 +52,7 @@ for(const w of vals(W)){
  }
 }
 const families=CLASSIC_GENEALOGIES.map(g=>({id:g.id||'argentina',title:g.name,question:g.desc,workIds:g.works.filter(k=>W[k])}));
-const sets={obra:[vals(W),'Obra','Biblioteca','biblioteca'],autor:[vals(A),'Autoría','Autores','autores'],concepto:[vals(C),'Concepto','Conceptos','enciclopedia'],problema:[vals(P),'Problema','Problemas','problemas'],recorrido:[R,'Recorrido','Recorridos','recorridos'],contexto:[contexts,'Contexto','Atlas histórico','mundo'],tradicion:[vals(db.traditions),'Tradición','Tradiciones','tradiciones'],epoca:[vals(db.eras),'Período','Períodos y regiones','epocas'],genealogia:[families,'Genealogía','Genealogías','visualizaciones']};
+const sets={obra:[vals(W),'Obra','Biblioteca','biblioteca'],autor:[vals(A),'Autoría','Autores','autores'],concepto:[vals(C),'Concepto','Conceptos','enciclopedia'],problema:[vals(P),'Problema','Problemas','problemas'],recorrido:[R,'Recorrido','Recorridos','recorridos'],contexto:[contexts,'Contexto','Mundo y contextos','mundo'],tradicion:[vals(db.traditions),'Tradición','Tradiciones','tradiciones'],epoca:[vals(db.eras),'Período','Períodos y regiones','epocas'],genealogia:[families,'Genealogía','Genealogías','visualizaciones']};
 const entries=[],paths=new Map(),label=x=>x.title||x.name||cap(x.label), get=id=>W[id]||A[id]||C[id]||P[id]||db.traditions[id]||db.eras[id];
 const works=x=>x.kindTag==='obra'?[x]:x.workIds.map(k=>W[k]).filter(Boolean);
 for(const [tag,[set,kind]] of Object.entries(sets))for(const x of set){
@@ -108,7 +95,7 @@ const panel=$('#panel'),main=$('main'),base=()=>location.href.split('#')[0],href
 const bookmark=x=>saved.some(i=>i.href===href(x)), item=x=>({title:label(x),href:href(x),type:x.kind});
 function toast(msg){let p=$('#aviso');p.textContent=msg;p.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>p.classList.remove('on'),2700)}
 function act(id,t,ico='',cls='btn',title=t){return `<button class="${cls}" data-do="${id}" title="${e(title)}" aria-label="${e(title)}">${ico?icon(ico):''}${t}</button>`}
-const navs=[['Inicio','inicio'],['Enciclopedia',[['biblioteca','Obras'],['autores','Autores'],['enciclopedia','Conceptos'],['problemas','Problemas'],['tradiciones','Tradiciones'],['epocas','Períodos y regiones']]],['Recorridos','recorridos'],['Atlas histórico','mundo'],['Herramientas',[['comparar','Comparar obras'],['explorar','Red de autores'],['visualizaciones','Genealogías'],['papers','Fuentes y artículos'],['guias','Guías del canon'],['disciplina','Disciplina hoy'],['criterios','Criterios editoriales']]]];
+const navs=[['Inicio','inicio'],['Enciclopedia',[['biblioteca','Obras'],['autores','Autores'],['enciclopedia','Conceptos'],['problemas','Problemas'],['tradiciones','Tradiciones'],['epocas','Períodos y regiones']]],['Recorridos','recorridos'],['Mundo y contextos','mundo'],['Herramientas',[['comparar','Comparar obras'],['explorar','Red de autores'],['visualizaciones','Genealogías'],['papers','Fuentes y artículos'],['guias','Guías del canon'],['disciplina','Disciplina hoy'],['criterios','Criterios editoriales']]]];
 const brand='<a class="brand" href="#/inicio"><img width="39" height="39" alt="" src="edicion/sello.svg">Atlas</a>';
 function header(){
  const on=current?sets[current.kindTag][3]:route;
@@ -141,7 +128,7 @@ function listing(tag){
  let [xs,,title]=sets[tag];
  if(tag==='recorrido')return wrap(intro('Seminarios del Atlas',title,'Ocho preguntas, tres textos por recorrido. Contrastá pasajes, resolvé un caso y escribí tu argumento en el cuaderno.')+cards(R.slice(0,3))+heading('Más recorridos')+rows(R.slice(3)));
  if(tag==='genealogia')return wrap(intro('Conexiones',title,'Seguí un problema a través de obras y tradiciones. El orden de lectura propone contrastes. Las relaciones entre autores pueden explorarse por separado.')+'<a class="btn primary" href="#/explorar">Ver red de autores '+arrow+'</a>'+rows(xs));
- return wrap(intro('Enciclopedia',title,{autor:'Personas, autorías colectivas y tradiciones textuales del Atlas.',obra:'Leé la tesis, reconstruí el argumento y contrastá sus interpretaciones.',concepto:'237 definiciones de orientación y 274 términos definidos desde una obra. Filtrá por tipo de definición o por período.',problema:'Veinticuatro controversias con selecciones de obras para discutirlas.',epoca:'La biblioteca combina períodos y tradiciones regionales. Para recorrer fechas usá el Atlas histórico.'}[tag])+
+ return wrap(intro('Enciclopedia',title,{autor:'Personas, autorías colectivas y tradiciones textuales del Atlas.',obra:'Leé la tesis, reconstruí el argumento y contrastá sus interpretaciones.',concepto:'237 definiciones de orientación y 274 términos definidos desde una obra. Filtrá por tipo de definición o por período.',problema:'Veinticuatro controversias con selecciones de obras para discutirlas.',epoca:'La biblioteca combina períodos y tradiciones regionales. Para recorrer fechas usá el Mundo y contextos.'}[tag])+
  `<form id="filters" class="filters" data-tag="${tag}"><label>${icon('search')}<input name="q" aria-label="Filtrar" value="${e(params.get('q'))}" placeholder="Filtrar ${title.toLowerCase()}…" autocomplete="off"></label>
  ${tag!=='epoca'?`<select name="periodo" aria-label="Período o región">${opts([['','Período o región'],...vals(db.eras).map(o=>[o.id,o.label])],params.get('periodo'))}</select>`:''}
  ${tag==='concepto'?`<select name="tipo" aria-label="Tipo de definición">${opts([['','Todas las definiciones'],['general','De orientación'],['local','Según la obra']],params.get('tipo'))}</select>`:''}
@@ -210,7 +197,7 @@ function article(x){
  const concepts=common(ws,'conceptIds'),problems=common(ws,'problemIds');
  if(tag==='obra'){
   let w=x,g=guides[x.id],course=CourseAtlas.get(raw[x.id]),mini=MINI_CLASSES[x.id],r=rels[0],s=r?.steps.find(a=>a[0]===x.id);
-  by=`${link(A[x.authorId])} <span>·</span> ${e(x.dateLabel)}`;
+  by=`${link(A[x.authorId])} <span>·</span> ${e(x.dateLabel)} <span>·</span> <a href="#/mundo?obra=${x.id}">Ver en el mapa ↗</a>`;
   extras=act('compare','Comparar','compare')+act('speech','Escuchar','', 'btn');
   add('tesis','Tesis y contexto',`<div class="callout"><small>Interpretación del Atlas</small>${para(w.thesis)}</div>${para(w.contextText)}${s?sourceLine(s)+para(s[2])+link(r,'Leer en el recorrido →','inline'):''}`);
   add('lectura','Cómo leer la obra',para(g.summary)+(course?.reading?fold('Pasajes sugeridos del curso',list(course.reading)):'')+(mini?.lecture?fold('Clase breve',para(mini.lecture)):'')); 
@@ -236,7 +223,7 @@ function article(x){
   add('continuar','Siguiente recorrido',row(R[(r.i+1)%R.length]));rels=[];
  }else if(tag==='contexto'){
   lead=x.question;side=cluster('Período',e(x.dates))+cluster('Otros contextos',chips(contexts.filter(c=>c!==x)));
-  add('mapa','Focos intelectuales',mapHTML(x));
+  add('mapa','Geografía política',mapHTML(x));
   add('panorama','Orden político',para([x.summary,x.order,x.society]));
   add('conflictos','Legitimidad y conflictos',para([x.legitimacy,x.conflicts]));
   add('tiempo','Cronología',x.events.map(([d,t])=>`<p><b>${e(d)}</b> · ${wiki(t)}</p>`).join(''));
@@ -288,23 +275,141 @@ function markRead(){
  all('[data-read]').forEach((b,i)=>{b.textContent=done.includes(i)?'✓ Leído':'Marcar como leído';b.classList.toggle('active',done.includes(i))});
  $('#avance').innerHTML=`<progress value="${done.length}" max="3"></progress> ${done.length} de 3 lecturas`;
 }
+const yearOf=m=>Math.abs(m.date)+(m.date<0?' a. C.':m.date<=1000?' d. C.':'');
+const mapUrl=m=>'#/mundo?mapa='+m.id, mapSrc=m=>'edicion/mapas/'+m.id+'.webp';
+const inkOf={'+':'#005675','-':'#9c2617','*':'#642a87'};
+function terrain(m,preview=false){
+ const l=m.km*1100/m.v[2];
+ return `<svg class="terreno" viewBox="0 0 1100 688" role="group" aria-label="${e(m.title)}, ${yearOf(m)}"><image href="${mapSrc(m)}" width="1100" height="688"/>
+ <g class="grados">${m.ticks.map(([side,p,t])=>side?`<text x="6" y="${p+4}">${t}</text>`:`<text x="${p}" y="18" text-anchor="middle">${t}</text>`).join('')}</g>
+ <g class="letra">${m.areas.map(([x,y,words,t,size])=>words.map((a,i)=>`<text class="zona ${t?'agua':''}" style="font-size:${size}px" x="${x}" y="${y+(i-(words.length-1)/2)*(size+6)+size*.33}">${e(a)}</text>`).join('')).join('')}</g>
+ ${m.spots.map(({x,y,n,w,s,l:[u,v],line},i)=>{
+  const compact=m.spots.some((p,j)=>i!==j && Math.hypot(p.x-x,p.y-y)<27);
+  const hit=w.length>0,col=inkOf[s]||'#223934';
+  return `<g class="poblacion ${hit?'conobra':''}" ${hit&&!preview?`data-city="${i}" tabindex="0" role="button" aria-label="${e(n)}, ${w.length} ${w.length===1?'obra':'obras'}"`:''}>
+  ${line?`<line class="letra" x1="${x}" y1="${y}" x2="${line[0]}" y2="${line[1]}" stroke="#39312b" stroke-width="1.2"/>`:''}
+  ${hit?`<circle class="anillo" cx="${x}" cy="${y}" r="${compact?7:14}" stroke="#892907" stroke-width="2.5" fill="#fffbed" fill-opacity=".5"/><circle cx="${x}" cy="${y}" r="${compact?5.3:9.5}" fill="#fffbed" stroke="${col}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="${compact?2.6:5.5}" fill="${col}"/>`:`<circle cx="${x}" cy="${y}" r="${compact?3:s?5.3:3.8}" stroke="#fffbec" stroke-width="1.6" fill="${col}"/>`}
+  <text class="letra" x="${u}" y="${v+(hit?6:5.5)}" fill="${col}">${e(n)}</text>
+  ${hit?`<circle cx="${x}" cy="${y}" r="${compact?6:14}" fill="transparent"/>`:''}</g>`;
+ }).join('')}
+ <g transform="translate(24 659)" class="km"><rect x="-10" y="-16" width="${l+91}" height="32" rx="2" fill="#fffcf1" fill-opacity=".9"/><path d="M0 -5v9h${l}v-9M${l/2} -5v9" fill="none" stroke="#243c39" stroke-width="1.6"/><path d="M0 -4h${l/2}V4H0Z" fill="#243c39"/><text x="${l+9}" y="5">${m.km} km</text></g>
+ <g transform="translate(1065 46)" class="brujula"><text y="-11" text-anchor="middle">N</text><path d="M0 -3L-10 31L0 24L10 31Z" stroke="#fffced" stroke-width="3.8" fill="#1e3737"/><path d="M0 -3L-10 31L0 24L10 31Z" stroke="#1e3737" stroke-width="1.4" fill="#1e3737"/><path d="M0 2V23L8 28Z" fill="#fffced"/></g></svg>`;
+}
+function legendOf(m){
+ const signs=m.id==='egeo'?[['+','Liga de Atenas'],['-','Liga de Esparta']]:m.id==='filipo'?[['*','Liga de Corinto']]:[];
+ return `<div class="claves"><div class="simbolos"><b>Referencias</b><span><i class="doble"></i>Lugar con obras</span><span><i class="sencillo"></i>Localidad</span>${signs.map(([k,t])=>`<span><i class="sencillo" style="background:${inkOf[k]}"></i>${t}</span>`).join('')}<span><i class="limite"></i>Límite aproximado</span><span><i class="rio"></i>Río</span></div>
+ <div class="politica">${m.fills.map(([c,h,n])=>`<span><i style="background-color:${c}" class="trama${h}"></i>${e(n)}</span>`).join('')}<span><i style="background-color:#eae1cb"></i>Otros territorios</span></div></div>`;
+}
+function mapHTML(c){
+ const ms=planosDe(c);
+ return `<div class="miniAtlas"><a href="${mapUrl(ms[0])}">${terrain(ms[0],true)}</a>${ms.map(m=>`<a class="accesoMapa" href="${mapUrl(m)}"><b>${yearOf(m)}</b> ${e(m.title)} ${arrow}</a>`).join('')}</div>`;
+}
+const geoText=([x,y])=>[y,x].map((v,i)=>Math.abs(v).toFixed(2).replace('.',',')+'° '+(i?v<0?'O':'E':v<0?'S':'N')).join(' · ');
+function sourcesMap(m){
+ return `<details class="procedencia"><summary>Fuentes y criterios cartográficos <span>+</span></summary>
+ <div><p><b>Territorios</b> · Adaptación de ${external('https://github.com/Seshat-Global-History-Databank/cliopatria','Seshat, Cliopatria')} (${external('https://doi.org/10.1038/s41597-025-04516-9','Bennett et al., 2025')}, ${external('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}). Selección por año, recorte, reproyección, generalización de límites y ajuste al litoral. Los registros resumen intervalos de duración variable. El beige reúne entidades sin destacar y áreas sin delimitación en la fuente.</p>
+ <p><b>Base física</b> · ${external('https://www.naturalearthdata.com/','Natural Earth')}. Relieve, tierras y ríos a 1:10 millones. Lagos a 1:50 millones. El litoral y la hidrografía actuales sirven de referencia. Deltas, cauces y lagos pudieron ocupar otros lugares.</p>
+ <p><b>Proyección</b> · Azimutal equidistante sobre WGS84, centro ${geoText(m.v)}. Escala válida desde el centro. Norte del meridiano central. Retícula de ${m.grid}°.</p>
+ <p><b>Para contrastar y ampliar</b> · Las referencias complementarias pueden corresponder a otros años o escalas.</p>${m.refs.map(([t,url])=>external(url,t)).join('')}</div></details>`;
+}
 function atlas(){
- return wrap(intro('Cartografía y cronología','Atlas histórico','Seleccioná una etapa para ubicar obras, relaciones de poder y acontecimientos. Los períodos se superponen y agrupan trayectorias regionales distintas.')+mapHTML(ctx('ancient-east'),true)+heading('Diez contextos históricos')+contexts.map(c=>`<a class="row" href="#/${c.path}"><div class="meta">${e(c.dates)}</div><div><h3>${e(c.label)}</h3><p>${e(c.question)}</p></div>${arrow}</a>`).join(''));
+ const work=params.get('obra'),m=LAMINAS.find(z=>z.id===params.get('mapa'))||LAMINAS.find(z=>z.spots.some(p=>p.w.includes(work)))||LAMINAS.find(z=>z.id==='egeo');
+ const c=contexts[m.p],n=LAMINAS.indexOf(m),prev=LAMINAS.at(n-1),next=LAMINAS[(n+1)%LAMINAS.length];
+ return `<div class="carta" id="map" data-chart="${m.id}">
+ <div class="maptop"><div><div class="kicker">Atlas histórico · ${LAMINAS.length} láminas</div><h1>Mundo y contextos</h1></div>
+ <div class="selector"><label>Período<select id="period">${opts(contexts.map((v,i)=>[String(i),v.label]),String(m.p))}</select></label>
+ <label>Lámina<select id="chart">${LAMINAS.map((v,i)=>(i&&v.p===LAMINAS[i-1].p?'':(i?'</optgroup>':'')+`<optgroup label="${e(contexts[v.p].label)}">`)+`<option value="${v.id}" ${m===v?'selected':''}>${yearOf(v)} · ${e(v.title)}</option>`).join('')}</optgroup></select></label></div></div>
+ <div class="mapstrip"><a href="${mapUrl(prev)}" aria-label="Anterior, ${e(prev.title)}" title="${e(prev.title)}">←</a>
+ <div>${LAMINAS.filter(z=>z.p===m.p).map(z=>`<a href="${mapUrl(z)}" ${z===m?'aria-current="page"':''}><b>${yearOf(z)}</b> ${e(z.region)}</a>`).join('')}</div><a href="${mapUrl(next)}" aria-label="Siguiente, ${e(next.title)}" title="${e(next.title)}">→</a></div>
+ <div class="mapgrid">
+ <div class="hoja">
+ <div class="toolsmap"><span class="numlam">${n2(n+1)} / ${LAMINAS.length}</span><h2>${e(m.title)} <em>· ${yearOf(m)}</em></h2>
+ <div class="maptools"><button data-cmd="text" aria-pressed="true" aria-label="Mostrar u ocultar nombres" title="Nombres">Aa</button><button data-cmd="out" aria-label="Alejar" title="Alejar">−</button><button data-cmd="reset" aria-label="Restablecer encuadre" title="Restablecer encuadre">100%</button><button data-cmd="in" aria-label="Acercar" title="Acercar">+</button><button data-cmd="wide" aria-pressed="false" aria-label="Ampliar lámina" title="Ampliar lámina"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button></div></div>
+ <div class="franja" tabindex="0" aria-label="Mapa ampliable. Usá el zoom y arrastrá para desplazarte">${terrain(m)}</div>
+ <div class="contextLink"></div>${legendOf(m)}
+ <div class="piecarto">Atlas de Teoría Política · Cliopatria, Seshat (CC BY 4.0) y Natural Earth <a href="${mapSrc(m)}" download="${m.id}.webp">Base sin rótulos ↓</a></div>
+ </div>
+ <aside class="guiaMapa"><div class="kicker">Clave de lectura</div><h3>${e(m.q)}</h3><p>${e(m.text)}</p>
+ <div class="puntos" id="s-obrasmapa"><b>Lugares y obras</b><div>${m.spots.map((p,i)=>p.w.length?`<button data-city="${i}">${e(p.n)} <sup>${p.w.length}</sup></button>`:'').join('')}</div></div>
+ <div id="sitio" aria-live="polite"></div>
+ </aside></div>
+ <div class="mapnota"><div><h3>Cómo leer este corte</h3><p>${e(m.note)}</p><p class="origen">Los puntos sitúan escenas, debates y trayectorias. La fecha corresponde al mapa. Cada obra lleva su propia datación.</p><a href="#/${c.path}?s=tiempo">Cronología de la época ${arrow}</a></div>${sourcesMap(m)}</div>
+ ${heading('Contextos históricos')}${contexts.map((z,j)=>`<div class="indiceCart"><a href="#/${z.path}"><small>${e(z.dates)}</small><h3>${e(z.label)} ${arrow}</h3></a><div>${LAMINAS.filter(v=>v.p===j).map(v=>`<a href="${mapUrl(v)}"><b>${yearOf(v)}</b> ${e(v.title)}</a>`).join('')}</div></div>`).join('')}
+ </div>`;
 }
-function mapHTML(c,choose=false){
- return `<div id="map" data-ctx="${c.id}">${choose?'<select aria-label="Contexto histórico" id="period">'+opts(contexts.map(v=>[v.id,v.label]),c.id)+'</select>':''}<div class="mapframe"></div><div id="places"></div><div id="location"></div><p class="hint">Focos de estudio aproximados sobre costas actuales de Natural Earth. Las marcas sitúan debates regionales y pueden diferir de los lugares de edición. Las fronteras no están representadas.</p></div>`;
+function drawMap(){
+ const root=$('#map'),m=LAMINAS.find(v=>v.id===root.dataset.chart),frame=$('.franja',root),svg=$('.terreno',root),tools=$('.maptools',root),wide=$('[data-cmd="wide"]',tools);
+ let activeCity=0;
+ const target=params.get('obra'),place=params.get('lugar');
+ let zoom=1,start=null,suppress=false;
+ const tab=$('.mapstrip [aria-current]',root);
+ tab.parentNode.scrollLeft=tab.offsetLeft-(tab.parentNode.clientWidth-tab.clientWidth)/2;
+ $('#period',root).onchange=ev=>location.hash=mapUrl(LAMINAS.find(v=>v.p===+ev.target.value));
+ $('#chart',root).onchange=ev=>location.hash='#/mundo?mapa='+ev.target.value;
+ function selectCity(i,center=false,write=false){
+  let p=m.spots[i];if(!p?.w.length)return;activeCity=i;
+  all('[data-city]',root).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.city===i)));
+  let links=p.w.map(id=>W[id]).sort((a,b)=>Number(b.id===target)-Number(a.id===target)).map(w=>`<a href="#/${w.path}" class="fichaMapa ${w.id===target?'elegida':''}"><span>${e(w.authorLabel)} · ${e(w.dateLabel)}</span>${e(w.title)} ${arrow}</a>`).join('');
+  $('#sitio',root).innerHTML=`<div class="sitioHead"><h3>${e(p.n)}</h3><span>${geoText(p.g)}</span></div><p>${e(p.note)}</p><div class="fichasMapa">${links}</div>`;
+  $('.contextLink',root).innerHTML=`<button>${e(p.n)} · ${p.w.length} ${p.w.length===1?'obra':'obras'} ↓</button>`;
+  if(write)history.replaceState(null,'',mapUrl(m)+'&lugar='+i);
+  if(center&&zoom>1)frame.scrollTo(p.x/1100*svg.clientWidth-frame.clientWidth/2,p.y/688*svg.clientHeight-frame.clientHeight/2);
+ }
+ selectCity(place!==null&&m.spots[+place]?.w.length?+place:Math.max(0,m.spots.findIndex(p=>p.w.includes(target))));
+ function scale(z,ax=.5,ay=.5){
+  const u=(frame.scrollLeft+ax*frame.clientWidth)/svg.clientWidth,v=(frame.scrollTop+ay*frame.clientHeight)/svg.clientHeight;
+  zoom=Math.max(1,Math.min(4,z));svg.style.width=(zoom*100)+'%';
+  frame.scrollTo(u*svg.clientWidth-ax*frame.clientWidth,v*svg.clientHeight-ay*frame.clientHeight);
+  frame.classList.toggle('ampliado',zoom>1);
+  $('[data-cmd="reset"]',tools).textContent=Math.round(zoom*100)+'%';
+  $('[data-cmd="out"]',tools).disabled=zoom===1;
+  $('[data-cmd="in"]',tools).disabled=zoom===4;
+ }
+ function toggleWide(){
+  const active=root.classList.toggle('extendido');
+  wide.setAttribute('aria-pressed',active);wide.title=active?'Volver a la vista de lectura':'Ampliar lámina';wide.setAttribute('aria-label',wide.title);
+  scale(1);
+  if(active&&innerWidth<740){scale(Math.min(3,930/frame.clientWidth));selectCity(activeCity,true)}
+  wide.focus({preventScroll:true});
+ }
+ scale(1);
+ $('.contextLink',root).onclick=()=>{if(root.classList.contains('extendido'))toggleWide();$('#s-obrasmapa').scrollIntoView()};
+ root.addEventListener('click',ev=>{
+  let p=ev.target.closest('[data-city]'),btn=ev.target.closest('[data-cmd]');
+  if(p&&!suppress)selectCity(+p.dataset.city,!svg.contains(p),true);
+  if(!btn)return;
+  switch(btn.dataset.cmd){
+   case 'in':{const first=zoom===1&&innerWidth<740;scale(first?2:zoom*1.5);if(first)selectCity(activeCity,true);break}
+   case 'out':scale(zoom/1.5);break;
+   case 'reset':scale(1);break;
+   case 'text':btn.setAttribute('aria-pressed',!svg.classList.toggle('silencio'));break;
+   case 'wide':toggleWide();break;
+  }
+ });
+ root.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&root.classList.contains('extendido'))toggleWide();
+  if(!frame.contains(ev.target))return;
+  if(['Enter',' '].includes(ev.key)&&ev.target.matches('[data-city]')){ev.preventDefault();selectCity(+ev.target.dataset.city,false,true)}
+  if(ev.key==='+')scale(zoom*1.5);
+  if(ev.key==='-')scale(zoom/1.5);
+ });
+ frame.ondblclick=ev=>{
+  if(ev.target.closest('[data-city]'))return;
+  const box=frame.getBoundingClientRect();scale(zoom>=4?1:zoom*1.5,(ev.clientX-box.left)/box.width,(ev.clientY-box.top)/box.height);
+ };
+ frame.onpointerdown=ev=>{
+  suppress=false;if(zoom===1||ev.pointerType==='touch'||ev.button!==0)return;
+  start=[ev.clientX,ev.clientY,frame.scrollLeft,frame.scrollTop];
+ };
+ frame.onpointermove=ev=>{
+  if(!start||!ev.buttons)return;
+  let dx=ev.clientX-start[0],dy=ev.clientY-start[1];
+  if(Math.hypot(dx,dy)<4&&!suppress)return;
+  suppress=true;frame.setPointerCapture(ev.pointerId);frame.scrollTo(start[2]-dx,start[3]-dy);
+ };
+ frame.onpointerup=frame.onpointercancel=()=>{start=null;setTimeout(()=>suppress=false,10)};
 }
-function drawMap(i=0){
- const c=ctx($('#period')?.value||$('#map').dataset.ctx),p=c.places[i],project=p=>[180+p.lon,90-p.lat];
- const coords=c.places.map(project);
- const box=(zoom=true)=>{
- let [x,y]=coords[i],w=zoom?Math.min(125,Math.max(24,...coords.map(([a,b])=>Math.max(Math.abs(x-a)*2.3,Math.abs(y-b)*4.6)))):360;
- w=Math.min(360,w);let h=w/2;return [Math.min(360-w,Math.max(0,x-w/2)),Math.min(180-h,Math.max(0,y-h/2)),w,h]};
- const b=box($('#map').classList.contains('zoom')),rad=b[2]/90;
- $('.mapframe').innerHTML=`<svg viewBox="${b.join(' ')}" aria-label="Mapa de ${e(c.label)}"><path d="${COSTAS}" fill-rule="evenodd"/>${[...coords.keys()].sort((a,b)=>(a===i)-(b===i)).map(j=>`<circle data-place="${j}" class="${i===j?'active':''}" r="${rad}" cx="${coords[j][0]}" cy="${coords[j][1]}"><title>${e(c.places[j].name)}</title></circle>`).join('')}</svg>${act('zoom',$('#map').classList.contains('zoom')?'Ver mundo':'Acercar')}`;
- $('#places').innerHTML=c.places.map((a,j)=>`<button data-place="${j}" class="btn ${i===j?'active':''}">${e(a.name)}</button>`).join('');
- $('#location').innerHTML=`<div class="callout"><small>${e(c.label)} · ${e(c.dates)}</small><h3>${e(p.name)}</h3>${para(p.note)}${p.works.map(id=>fold(W[id].authorLabel+' · '+W[id].title,para(W[id].thesis)+link(W[id],'Abrir obra →'))).join('')}${$('#period')?link(c,'Ver contexto histórico →','btn'):''}</div>`;
-}
+
 function graph(){
  const a=A['author:'+params.get('autor')]||A['author:platon'], ws=works(a),nodes=authorLinks(a);
  const options=vals(A).sort(alpha).map(o=>[o.slug,o.name]);
@@ -367,7 +472,7 @@ function resources(){
  <h2>Cómo usar las fichas</h2><p>Las tesis, clases y definiciones son reconstrucciones editoriales. Una lectura posible nunca reemplaza la consulta de la fuente primaria. Las fechas indican composición, circulación o edición original según el caso. Las autorías incluyen tradiciones, compilaciones y colaboradores.</p>
  <p>Los recorridos señalan un pasaje y distinguen textos, estudios y registros bibliográficos. Las páginas cambian entre traducciones. Para citar una obra revisá el pasaje en tu edición y consigná traductor, año, editorial y localizador. El botón Citar identifica la entrada digital consultada.</p>
  <h2>Qué significa un enlace</h2><p>Los enlaces dentro de los párrafos reconocen nombres y términos. Las afinidades de lectura reúnen temas o recorridos compartidos. La red conserva hipótesis editoriales del Atlas sobre recepción y crítica. Establecer influencia histórica requiere indicios de acceso y apropiación, por ejemplo una cita, una traducción o una carta.</p>
- <h2>Alcance y créditos</h2><p>Las selecciones y bibliografías están abiertas a revisión. Los directorios registran instituciones y encuentros del relevamiento original. Los grabados son ilustraciones contemporáneas generadas con IA. Las costas proceden de ${external('https://www.naturalearthdata.com/','Natural Earth')} a escala 1:110 millones. Tipografías Lora y DM Sans con licencia OFL.</p>
+ <h2>Alcance y créditos</h2><p>Las selecciones y bibliografías están abiertas a revisión. Los directorios registran instituciones y encuentros del relevamiento original. Los grabados son ilustraciones contemporáneas generadas con IA. Las fronteras se adaptaron de ${external('https://doi.org/10.1038/s41597-025-04516-9','Cliopatria · Seshat')} (CC BY 4.0). La base física procede de ${external('https://www.naturalearthdata.com/','Natural Earth')} a escalas 1:10 y 1:50 millones. Cada lámina incluye su ficha técnica. Tipografías Lora y DM Sans con licencia OFL.</p>
  <p>Las notas y ediciones que agregues quedan en tu navegador. Las búsquedas bibliográficas externas envían a los servicios elegidos los términos consultados.</p></article>`);
 }
 function openPanel(title,body){
@@ -477,7 +582,6 @@ document.addEventListener('click',ev=>{
  }
  if(o.remove)compareWith(selected.filter(k=>k!==o.remove));
  if(o.edit)note(paths.get(o.edit));
- if(o.place!==undefined)drawMap(+o.place);
  switch(o.do){
  case 'menu':$('header nav').classList.toggle('open');break;
  case 'dark':dark=!dark;save('dark',dark);header();track();break;
@@ -500,7 +604,6 @@ document.addEventListener('click',ev=>{
  case 'copy':copy($('#citeText').value);break;
  case 'url':copy(location.href);break;
  case 'speech':speak(b);break;
- case 'zoom':$('#map').classList.toggle('zoom');drawMap(+$('#places .active').dataset.place);break;
  }
 });
 document.addEventListener('submit',ev=>{
@@ -519,7 +622,6 @@ document.addEventListener('change',ev=>{
  const el=ev.target;
  if(el.id==='net')location.hash='#/explorar?autor='+el.value;
  if(el.id==='pick'&&el.value)compareWith([...selected,el.value]);
- if(el.id==='period')drawMap();
 });
 document.addEventListener('keydown',ev=>{
  if(ev.key==='Escape'){closeMenus();hideTip()}

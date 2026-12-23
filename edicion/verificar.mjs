@@ -37,3 +37,24 @@ for (const r of RECORRIDOS) {
   }
 }
 console.log(entries.length+" entradas con URL única. Corpus, glosario, recorridos y asignaciones de contexto verificados.");
+
+// Comprobar la cartografía, las obras enlazadas y la presencia de las bases.
+const vistos = new Set();
+const ubicadas = new Set();
+for (const m of LAMINAS) {
+  assert.ok(!vistos.has(m.id),m.id);
+  vistos.add(m.id);
+  assert.ok(contexts[m.p] && m.note && m.refs.length && m.fills.length, m.id);
+  const img = fs.readFileSync('edicion/mapas/'+m.id+'.webp');
+  assert.equal(img.toString('ascii',8,12),'WEBP',m.id);
+  assert.ok(m.spots.some(p=>p.w.length),m.id);
+  for(const p of m.spots) {
+    assert.ok(p.x>0 && p.x<1100 && p.y>0 && p.y<688 && p.l.length===2, m.id+' '+p.n);
+    for(const id of p.w) {
+      assert.ok(db.works[id] && p.note,m.id+' '+id);
+      ubicadas.add(id);
+    }
+  }
+}
+assert.equal(ubicadas.size,Object.keys(db.works).length);
+console.log(vistos.size+' láminas y '+ubicadas.size+' obras ubicadas.');
