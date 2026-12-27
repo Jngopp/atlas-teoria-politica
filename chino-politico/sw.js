@@ -1,4 +1,4 @@
-const CACHE='zhengdu-v6-estudio';
+const CACHE='zhengdu-v7-movil';
 const CORE=['./','index.html','styles.css','reading-engine.css','course-complete.css','theory-history.css','data-meta.js','data-u1-4.js','data-u5-8.js','data-u9-12.js','data-u13-16.js','data-u17-20.js','data-u21-24.js','data-expansion-meta.js','app-core.js','app-lessons.js','app-ui.js','reading-engine.js','layered-reading.js','reading-pattern-drill.js','foundation-loader.js','course-complete.js','theory-history.js','manifest.webmanifest','icon.svg','estudio.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('zhengdu-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
