@@ -22,6 +22,95 @@ css.textContent=`
 .zd .option{display:block;width:100%;text-align:left;margin:8px 0}.zd summary{cursor:pointer;font-weight:700}.zd progress{width:100%;accent-color:#ad402d}
 .zd .right{background:#e2f2e7}.zd .wrong{background:#fbe4d6}.zd .token{padding:4px;border:0;font-size:22px}.zd .sel{background:#f8d397}.zd .entry{border-bottom:1px solid #dedacd;padding:16px 0}.zd .entry b{color:#a14730}
 #app .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr)}#app .bottom-nav button{font-size:18px;min-width:0}#app .bottom-nav span{font-size:11px}
+.zd .route{display:grid;grid-template-columns:34px 1fr 14px;gap:10px;align-items:center}
+.zd .route i{font:600 15px system-ui;color:#a13c26;background:#f7e9df;border-radius:10px;padding:7px 0;text-align:center}
+.zd .route small{display:block;font-size:14px;font-weight:400;color:#56665e}
+.zd .route.active{border-color:#357065;background:#f1f7f2}
+.zd .route.active i{color:#fff;background:#24534a}
+.zd .route:after{content:'›';font-size:22px}
+.zd .grid b{color:#a13c26;font-size:19px}
+#sizezh{background:#fffdf9;border:1px solid #dcd6c7;border-radius:12px;min-width:44px;height:44px;font-size:17px;color:#1b443e;margin-left:auto;margin-right:7px}
+#app .topbar{gap:4px}
+#app .brand{padding:0}
+body.bigzh .zd .cn,body.bigzh .read-cn,body.bigzh .rd-layer-text,body.bigzh .th-excerpt{font-size:34px!important;line-height:1.65}
+body.bigzh .zd .token{font-size:29px}
+#sizezh[aria-pressed=true]{background:#f6dfc1}
+dialog::backdrop{background:#102c2b80}
+@media(max-width:720px){
+html{scroll-padding:66px 0 82px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{--muted:#615c55;--bg:#faf7f0}
+body:has(dialog[open]),body:has(#modal:not(.hidden)){overflow:hidden}
+#app{min-height:100dvh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+#app .topbar{padding:calc(5px + env(safe-area-inset-top)) 13px 5px;background:#faf7f0fa}
+#app .brand{font-size:16px;min-height:44px}
+#lookup{font-size:14px;padding:8px 11px}
+#app .bottom-nav{height:calc(62px + env(safe-area-inset-bottom));padding:4px 7px calc(4px + env(safe-area-inset-bottom));gap:2px}
+#app .bottom-nav button{display:flex;flex-direction:column;gap:1px;justify-content:center;align-items:center;padding:2px 0;font:600 19px/1.15 serif;color:#5d6763}
+#app .bottom-nav span{font:600 12px/1.3 system-ui;margin:0}
+#app .bottom-nav .active{background:#e1ede7;color:#17483e}
+.screen,.zd{margin:0;padding:10px clamp(12px,3.7vw,20px) 15px;overflow-wrap:anywhere;line-height:1.48}
+.zd article,.zd details,.card,.unit-card,.read-card,.smart-card{margin:8px 0;padding:13px;border-radius:15px}
+.zd .ink,.screen .hero{margin:0 0 10px;padding:16px;border-radius:18px;background:linear-gradient(120deg,#123734,#28594f)}
+.zd .ink:after{font-size:140px}
+.zd h1,.screen .hero h1{font-size:clamp(23px,6.3vw,29px);margin:6px 0}
+.zd h2,.screen .section-title{font:700 19px/1.28 system-ui;margin:16px 0 9px}
+.zd p,.screen .hero p{margin:7px 0 10px;font-size:16px;line-height:1.5}
+.zd .ink p{font-size:15px;max-width:88%}
+.zd .label{font-size:12px;letter-spacing:1px}
+.zd .ink .go{width:100%;margin-top:3px}
+.zd .row{gap:6px;margin:9px 0}
+.zd .row button{flex:1 1 auto}
+.zd button{padding:9px 11px;font-size:15px;line-height:1.35}
+.zd .option{margin:7px 0;font-size:16px;padding:12px}
+.zd .route{padding:10px;gap:9px}
+.zd .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.zd .grid button{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 10px}
+.zd .cn,.read-cn{font-size:clamp(24px,6.8vw,30px);line-height:1.62;overflow-wrap:anywhere}
+.zd .token{font-size:23px;padding:5px;min-width:44px;background:#f3f3eb;margin:2px}
+.zd .token.sel{background:#ffd58e}
+.zd .muted,.note,.read-pinyin,.translation,.unit-head small,.word-entry small,.hanzi-card small{font-size:14px;line-height:1.48}
+.screen button,.shell button{min-height:44px}
+.screen input,.screen select,.shell input,.shell textarea,.screen textarea,.zd input{font-size:16px;max-width:100%;min-height:44px}
+.unit-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.unit-actions button,.unit-actions small,.rd-layer-actions button,.cc-supp button,.th-era-tabs button{font-size:14px;line-height:1.35}
+.unit-actions br{display:none}
+.unit-actions small{margin-left:6px;font-weight:500}
+.unit-head{gap:9px}.unit-num{width:36px;height:36px}
+.shell{padding:0 13px calc(20px + env(safe-area-inset-bottom));min-height:100dvh;overflow-wrap:anywhere}
+.modal-top{padding:calc(4px + env(safe-area-inset-top)) 0 5px;margin-bottom:10px}
+.close-btn{min-width:44px}
+.th-era-tabs{position:static;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rd-layer-actions,.tools-row,.cc-scope,.skill-grid,.rd-bench-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.smart-grid,.rd-assist{grid-template-columns:repeat(3,minmax(0,1fr))}
+.screen button,.shell button,.screen div,.shell div,.zd button{min-width:0;overflow-wrap:anywhere}
+.shell .close-btn{min-width:44px}
+.zd button.token{min-width:44px}
+dialog[open]{width:100%!important;max-width:100%;max-height:100dvh!important;height:100dvh;margin:0!important;border-radius:0!important;overscroll-behavior:contain}
+dialog .zd{padding:0 14px calc(24px + env(safe-area-inset-bottom))}
+.zd .searchtop{position:sticky;top:0;background:#fffaf1;padding:calc(6px + env(safe-area-inset-top)) 0 9px;border-bottom:1px solid #dbd8cb;z-index:2}
+.zd .searchtop .row{margin:0 0 6px;align-items:center;justify-content:space-between}
+.zd .searchtop button{flex:none;border:0;background:transparent;padding:6px;color:#19524a}
+.zd .searchtop h2{margin:0;font-size:17px}
+.zd #findzh{padding:10px 12px}
+.zd .entry{padding:10px 0}
+.zd .entry .row{margin:7px 0 3px}
+.zd .entry p{margin:4px 0;font-size:15px}
+.zd .entry small{color:#665e55;font-size:13px}
+.zd #matches .cn{font-size:26px}
+@media(max-width:379px){#app .brand span+span{display:none}.zd .grid button{font-size:14px;gap:6px;padding:7px}.zd .searchtop h2{font-size:15px}.zd .searchtop button{font-size:14px}.rd-bench-grid,.tools-row,.th-concepts{grid-template-columns:1fr}.smart-grid{grid-template-columns:1fr 1fr}}
+@media(max-height:480px){.zd .searchtop .row{display:flex}.zd .searchtop{position:static}#app .topbar{position:static}}
+}
+.quickjump{display:none}
+@media(max-width:720px){
+.quickjump{display:block;margin:10px 14px 0}
+.quickjump select{width:100%;min-height:46px;border:1px solid #cedad1;border-radius:12px;background:#fffefa;color:#204138;font:600 16px system-ui;padding:8px 12px}
+.unit-card.fold>:not(.unit-head){display:none}
+.unit-card .unit-head[role=button]{align-items:center;cursor:pointer;min-height:44px}
+.unit-card .unit-head[role=button]:after{content:'−';font-size:22px;margin-left:auto;color:#235249}
+.unit-card.fold .unit-head:after{content:'+'}
+.unit-card.fold{padding:9px 12px}
+.unit-card .unit-head[role=button]:focus-visible{outline:2px solid #235249}
+}
 `;document.head.append(css);
 const rows=`人民|rénmín|pueblo, población|人民代表|representante del pueblo
 政府|zhèngfǔ|gobierno, poder ejecutivo|地方政府|gobierno local
@@ -88,10 +177,13 @@ function build(){
 }
 const B=(a,t,c='')=>`<button class="${c}" data-do="${a}">${t}</button>`,row=(...a)=>'<div class="row">'+a.join('')+'</div>';
 const lookup=document.createElement('button');lookup.id='lookup';lookup.textContent='⌕  Diccionario';$('.topbar').append(lookup);
+const size=document.createElement('button');size.id='sizezh';size.title='Ampliar o reducir caracteres chinos';size.setAttribute('aria-label',size.title);
+function font(large){document.body.classList.toggle('bigzh',large);size.textContent=large?'字−':'字+';size.setAttribute('aria-pressed',String(large))}
+font(!!data.large);size.onclick=()=>{data.large=!data.large;font(data.large);persist()};lookup.before(size);
 const dialog=document.createElement('dialog');dialog.style='width:min(94vw,680px);border:0;padding:0;border-radius:20px;max-height:88dvh;background:#fffaf1';document.body.append(dialog);
 function dictionary(q=''){
  query=q;limit=24;
- dialog.innerHTML='<div class="zd">'+row(B('close','← Volver'),B('saved','Mis palabras'))+'<h2>词典 · Diccionario</h2><input type="search" id="findzh" aria-label="Buscar palabra" placeholder="pueblo, 人民 o renmin">'+row(...['democracia','poder','人民','hola'].map(t=>B('q:'+t,t)))+'<div id="matches"></div></div>';
+ dialog.innerHTML='<div class="zd"><div class="searchtop">'+row(B('close','← Volver'),'<h2>Diccionario</h2>',B('saved','★ Guardadas'))+'<input type="search" id="findzh" aria-label="Buscar palabra" placeholder="pueblo, 人民 o renmin"></div>'+row(...['democracia','poder','人民','hola'].map(t=>B('q:'+t,t)))+'<div id="matches"></div></div>';
  dialog.showModal();dialog.scrollTop=0;const input=$('#findzh');input.value=q;input.oninput=()=>{query=input.value;limit=24;results()};input.focus();results()
 }
 function results(){
@@ -118,9 +210,9 @@ const show=body=>{screen.innerHTML='<div class="zd">'+body+'</div>';window.scrol
 function due(){return data.deck.filter(h=>(data.log.findLast(e=>e.word===h)?.due||0)<=Date.now())}
 function home(){
  const u=units[data.index];
- show(`<article class="ink"><div class="label">政读　/　LECTURA GUIADA　·　0${data.index+1}</div><h1>${u[0]}</h1><p>${u[1]} · De una conversación a un texto político.</p>${B('lesson',data.step||data.answer?'Continuar →':'Empezar →','go')}</article>
- <div class="grid">${B('dict','词典　Diccionario')}${B('review','复习　Repasar · '+due().length)}${B('audio','声调　Tonos')}${B('practice','练习　Práctica general')}</div>
- <h2>Itinerario de lectura</h2>${units.map((x,i)=>B('unit:'+i,(data.log.some(e=>e.unit===i&&e.step===3)?'✓ ':'0'+(i+1)+'　')+x[0]+'<div class="muted">'+x[1]+'</div>','option')).join('')}
+ show(`<article class="ink"><div class="label">Lectura guiada · ${data.index+1} de ${units.length}</div><h1>${u[0]}</h1><p>${u[1]}</p>${B('lesson',data.step||data.answer?'Continuar · '+(data.step+1)+'/4 →':'Empezar taller →','go')}</article>
+ <div class="grid">${B('dict','<b>词</b> Diccionario')}${B('review','<b>习</b> Repaso · '+due().length)}${B('audio','<b>声</b> Tonos')}${B('practice','<b>练</b> Práctica')}</div>
+ <h2>Itinerario de lectura</h2>${units.map((x,i)=>B('unit:'+i,'<i>'+(data.log.some(e=>e.unit===i&&e.step===3)?'✓':'0'+(i+1))+'</i><span>'+x[0]+'<small>'+x[1]+'</small></span>','option route'+(data.index===i?' active':''))).join('')}
  <article><div class="label">Biblioteca del curso</div><p>${D.units.length} unidades · ${ZhengduTheory.data.modules.length} módulos históricos</p>${row(B('learn','Ruta completa'),B('hanzi','Caracteres'),B('words','Vocabulario'),B('read','Laboratorio'))}</article>`)
 }
 function stats(){
@@ -139,7 +231,8 @@ nav.querySelectorAll('button').forEach(b=>b.onclick=()=>render(b.dataset.tab));$
 function help(t){if(!data.answer&&!data.help.includes(t)){data.help.push(t);persist()}}
 lookup.onclick=()=>{if(page==='lesson')help('diccionario');dictionary()};
 let sel=[];
-function lesson(){
+function lesson(keep=false){
+ const offset=window.scrollY;
  const u=units[data.index],s=data.step,a=data.answer,k=s===0?2:s===3?13:6,tokens=u[k].split('|'),zh=tokens.join(''),right=u[k+(s===3?1:2)],wrong=u[k+(s===3?2:3)];
  const options=data.order??(data.order=Math.random()<.5?1:0);persist();
  const order=options?[right,wrong]:[wrong,right];
@@ -152,6 +245,7 @@ function lesson(){
  ${!a?'<div class="muted">Las ayudas y el diccionario quedan registrados. Intentá explicarlo en voz alta primero.</div>':''}</article>
  ${a?`<article class="${a.ok?'right':'wrong'}"><b>${a.ok?'Correcto':'Revisemos la frase'} · ${a.help.length?'Con ayuda':'Sin ayuda'}</b><p>${right}</p>${s===2?'<p>'+u[12].map(i=>tokens[i]).join(' → ')+'</p>':''}${s===1||s===2?u[10]:''}${s===0?u[3]:''}</article>${row(B('next',s===3?'Terminar':'Continuar','go'),B('dict','Diccionario'))}`:marked?row(B('check','Comprobar','go'),B('clear','Borrar selección')):'<p>¿Qué expresa la frase?</p>'+order.map((o,i)=>B('choose:'+i,o,'option')).join('')}
  ${a?'':B('skip','Todavía no sé')}${row(B('home','← Hoy'))}`);
+ if(keep)window.scrollTo(0,offset);
 }
 function submit(ok){
  if(data.answer)return;
@@ -188,11 +282,11 @@ function action(e){
  case 'play':speak(o.h);break;
  case 'keep':data.deck=data.deck.includes(o.h)?data.deck.filter(h=>h!==o.h):[...data.deck,o.h];persist();results();break;
  case 'unit':if(i!==data.index){data.index=i;data.step=0;reset()}render('lesson');break;
- case 'hint':help(v);lesson();break;
+ case 'hint':help(v);lesson(true);break;
  case 'listen':help('audio');speak(units[data.index][[2,6,6,13][data.step]].replaceAll('|',''));break;
  case 'choose':submit(i===(data.order?0:1));break;
- case 'token':sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i];lesson();break;
- case 'clear':sel=[];lesson();break;
+ case 'token':sel=sel.includes(i)?sel.filter(x=>x!==i):[...sel,i];lesson(true);break;
+ case 'clear':sel=[];lesson(true);break;
  case 'check':submit(String(sel)===String(units[data.index][12]));break;
  case 'skip':submit(false);break;
  case 'next':if(!data.answer)return;data.step++;if(data.step===4){data.index=(data.index+1)%units.length;data.step=0}reset();render(data.step?'lesson':'home');break;
@@ -202,6 +296,37 @@ function action(e){
  default:if(['home','lesson','practice','profile','hanzi','words','learn','read'].includes(a))render(a)
  }
 }
+const mobile=window.matchMedia?.('(max-width:720px)');
+if(mobile){
+ let focused=-1;
+ const arrange=()=>{
+ const cards=[...screen.querySelectorAll('.unit-card:not(.route-future)')];
+ if(!mobile.matches||!cards.length||screen.querySelector('.quickjump'))return;
+ const jump=document.createElement('div');jump.className='quickjump';
+ jump.innerHTML='<select aria-label="Ir a una unidad"><option value="">Ir a una unidad…</option>'+cards.map((card,i)=>'<option value="'+i+'">'+(i+1)+' · '+esc(D.units[i]?.title)+'</option>').join('')+'</select>';
+ screen.prepend(jump);
+ function expand(i,on){
+ const card=cards[i],head=card.querySelector('.unit-head');
+ card.classList.toggle('fold',!on);head.setAttribute('aria-expanded',String(on))
+ }
+ const first=cards.findIndex((c,i)=>!state.unitPass[i]);
+ cards.forEach((card,i)=>{
+ const head=card.querySelector('.unit-head');
+ head.tabIndex=0;head.setAttribute('role','button');
+ expand(i,i===(focused<0?Math.max(0,first):focused));
+ head.onclick=()=>{focused=i;expand(i,card.classList.contains('fold'))};
+ head.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();head.click()}}
+ });
+ jump.querySelector('select').onchange=e=>{
+ if(!e.target.value)return;
+ const i=Number(e.target.value);focused=i;expand(i,true);cards[i].scrollIntoView({block:'start'});e.target.value=''
+ }
+ };
+ new MutationObserver(arrange).observe(screen,{childList:true});
+ mobile.addEventListener?.('change',arrange);
+ arrange()
+}
+
 dialog.addEventListener('click',action);screen.addEventListener('click',action);dialog.onclose=()=>{if(page==='home')home();if(page==='stats')stats()};
 render('home');
 })();
